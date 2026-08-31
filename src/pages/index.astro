@@ -1,0 +1,434 @@
+---
+import '../styles/global.css';
+import products from '../data/products.json';
+
+const categories = ['Todos', ...Array.from(new Set(products.map((p) => p.category)))];
+const featuredCodes = ['25358','26565','26567','26657','26589','26754'];
+const featured = featuredCodes.map((code) => products.find((p) => p.code === code)).filter(Boolean);
+const categoryIcons = {
+  'Ofertas':'⚡','Practimuebles':'🪑','Cocina':'🍳','Gurmy':'🥡','Bienestar':'✨',
+  'Recámara':'🛏️','Hogar':'🏠','Baño':'🚿','Higiene y limpieza':'🧼','Contigo':'🎒','Better Locura':'🎉'
+};
+const phoneDisplay = '871 505 0630';
+const phoneWa = '528715050630';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff159" />
+    <meta name="description" content="Catálogo digital de productos Betterware Septiembre 2026. Consulta productos y pide directamente por WhatsApp." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Catálogo Septiembre 2026 · Pedidos por WhatsApp</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-main shell">
+        <a class="store-brand" href="#inicio" aria-label="Ir al inicio">
+          <span class="store-logo">B</span>
+          <span class="store-name"><strong>Catálogo</strong><small>Septiembre 2026</small></span>
+        </a>
+
+        <label class="header-search" for="search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="Buscar productos, códigos y categorías…" autocomplete="off" />
+          <button id="clearSearch" type="button" aria-label="Limpiar búsqueda" hidden>×</button>
+        </label>
+
+        <a class="header-whatsapp" href={`https://wa.me/${phoneWa}`} target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">◉</span>
+          <span><small>Pedidos por WhatsApp</small><strong>{phoneDisplay}</strong></span>
+        </a>
+      </div>
+      <div class="category-bar">
+        <nav class="shell category-nav" aria-label="Categorías">
+          {categories.map((category) => (
+            <button class="category-link" type="button" data-category={category}>
+              <span>{category === 'Todos' ? '▦' : categoryIcons[category] || '•'}</span>{category}
+            </button>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="hero shell">
+        <div class="hero-main">
+          <div class="hero-copy">
+            <span class="hero-eyebrow">CATÁLOGO DIGITAL · SEPTIEMBRE 2026</span>
+            <h1>Encuentra lo que necesitas y <em>pídelo por WhatsApp.</em></h1>
+            <p>Sin carrito ni registros. Busca el producto, revisa el precio del catálogo y toca <strong>“Pedir este producto”</strong> para abrir WhatsApp con el producto y su enlace listo.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#productos">Ver productos</a>
+              <a class="btn btn-whatsapp" href={`https://wa.me/${phoneWa}`} target="_blank" rel="noopener noreferrer">WhatsApp {phoneDisplay}</a>
+            </div>
+            <div class="trust-row">
+              <span>✓ {products.length} productos</span>
+              <span>✓ Fotos del catálogo</span>
+              <span>✓ Pedido directo</span>
+            </div>
+          </div>
+          <div class="hero-visual" aria-label="Productos destacados del catálogo">
+            {featured.slice(0,4).map((p, index) => (
+              <button class:list={['hero-product', `hero-product-${index + 1}`]} type="button" data-open-product={p.id}>
+                <img src={p.image} alt={p.name} width="460" height="400" loading={index < 2 ? 'eager' : 'lazy'} />
+                <span>{p.offerPrice || p.price}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="benefit-strip" aria-label="Cómo funciona">
+        <div class="shell benefit-grid">
+          <div><span class="benefit-icon">⌕</span><p><strong>1. Encuentra</strong><small>Busca por nombre o código</small></p></div>
+          <div><span class="benefit-icon">♡</span><p><strong>2. Revisa</strong><small>Precio e información del catálogo</small></p></div>
+          <div><span class="benefit-icon">◉</span><p><strong>3. Pide</strong><small>El pedido se prepara en WhatsApp</small></p></div>
+          <div><span class="benefit-icon">↗</span><p><strong>Enlace incluido</strong><small>Comparte el producto exacto</small></p></div>
+        </div>
+      </section>
+
+      <section class="offers shell" id="ofertas">
+        <div class="section-title-row">
+          <div><span class="section-kicker">Precios especiales</span><h2>Ofertas destacadas</h2></div>
+          <p>Los precios promocionales pueden requerir condiciones de compra indicadas en el catálogo.</p>
+        </div>
+        <div class="offer-carousel">
+          {featured.map((p) => (
+            <article class="offer-card" id={`producto-${p.code}`}>
+              <button class="offer-image" type="button" data-open-product={p.id} aria-label={`Ver ${p.name}`}>
+                <img src={p.image} alt={p.name} width="460" height="400" loading="lazy" />
+                {p.offerPrice && <span class="discount-badge">OFERTA</span>}
+              </button>
+              <div class="offer-body">
+                <small>{p.category} · Cód. {p.code}</small>
+                <h3>{p.name}</h3>
+                <div class="price-line">
+                  {p.offerPrice ? <><del>{p.price}</del><strong>{p.offerPrice}</strong></> : <strong>{p.price}</strong>}
+                </div>
+                {p.offerPrice && <span class="promo-note">Precio promo sujeto a condición del catálogo</span>}
+                <a class="order-button" href={`https://wa.me/${phoneWa}?text=${encodeURIComponent(`Hola, me interesa ${p.name} (código ${p.code}).`)}`} target="_blank" rel="noopener noreferrer" data-order={p.id}>Pedir este producto <span>›</span></a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="products-section" id="productos">
+        <div class="shell">
+          <div class="section-title-row products-heading">
+            <div><span class="section-kicker">Todo en un solo lugar</span><h2>Productos del catálogo</h2></div>
+            <p id="resultCount" aria-live="polite">{products.length} productos encontrados</p>
+          </div>
+
+          <div class="mobile-search-wrap">
+            <label class="mobile-search" for="mobileSearch"><span>⌕</span><input id="mobileSearch" type="search" placeholder="¿Qué estás buscando?" autocomplete="off" /></label>
+          </div>
+
+          <div class="catalog-controls">
+            <div class="active-filter"><span id="activeCategoryLabel">Todos los productos</span><button id="resetFilters" type="button" hidden>Quitar filtro</button></div>
+            <label class="sort-control">Ordenar por
+              <select id="sortSelect">
+                <option value="catalog">Orden del catálogo</option>
+                <option value="low">Menor precio</option>
+                <option value="high">Mayor precio</option>
+                <option value="name">Nombre A–Z</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="product-grid" id="productGrid">
+            {products.map((p, index) => (
+              <article
+                class="product-card"
+                id={`card-${p.id}`}
+                data-product={p.id}
+                data-category={p.category}
+                data-search={`${p.name} ${p.code} ${p.category} ${p.description || ''}`.toLowerCase()}
+                data-price={p.offerValue || p.priceValue}
+                data-name={p.name.toLowerCase()}
+                data-index={index}
+              >
+                <button class="product-image" type="button" data-open-product={p.id} aria-label={`Ver detalles de ${p.name}`}>
+                  <img src={p.image} alt={p.name} width="460" height="400" loading="lazy" />
+                  {p.offerPrice && <span class="discount-badge">OFERTA</span>}
+                </button>
+                <div class="product-body">
+                  <span class="product-meta">{p.category} · Cód. {p.code}</span>
+                  <button class="product-title" type="button" data-open-product={p.id}>{p.name}</button>
+                  <div class="product-price">
+                    {p.offerPrice && <del>{p.price}</del>}
+                    <strong>{p.offerPrice || p.price}</strong>
+                    {p.offerPrice && <small>Promo*</small>}
+                  </div>
+                  <p class="product-description">{p.description || `Producto de ${p.category}. Consulta la imagen del catálogo para ver características y condiciones.`}</p>
+                  {p.offerPrice && <span class="promo-note">*Sujeto a condición del catálogo</span>}
+                  <a class="order-button" href={`https://wa.me/${phoneWa}?text=${encodeURIComponent(`Hola, me interesa ${p.name} (código ${p.code}).`)}`} target="_blank" rel="noopener noreferrer" data-order={p.id}>Pedir este producto <span>›</span></a>
+                  <button class="detail-link" type="button" data-open-product={p.id}>Ver detalles y página original</button>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div class="load-more-wrap" id="loadMoreWrap">
+            <button class="load-more" id="loadMore" type="button">Mostrar más productos</button>
+          </div>
+
+          <div class="empty-results" id="emptyResults" hidden>
+            <span>⌕</span><h3>No encontramos ese producto</h3><p>Prueba con otro nombre, código o categoría.</p><button type="button" id="emptyReset">Ver todos</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer-grid">
+        <div><span class="store-logo footer-logo">B</span><h3>Catálogo Septiembre 2026</h3><p>Una forma sencilla de consultar el catálogo y pedir directamente por WhatsApp.</p></div>
+        <div><strong>Pedidos</strong><a href={`https://wa.me/${phoneWa}`} target="_blank" rel="noopener noreferrer">WhatsApp: {phoneDisplay}</a><p>El botón prepara el mensaje; tú confirmas el envío en WhatsApp.</p></div>
+        <div><strong>Importante</strong><p>Precios, promociones, disponibilidad y condiciones corresponden al catálogo proporcionado y pueden estar sujetos a sus requisitos.</p></div>
+      </div>
+      <div class="footer-bottom shell">Catálogo digital · Septiembre 2026</div>
+    </footer>
+
+    <dialog class="product-dialog" id="productDialog">
+      <div class="dialog-shell">
+        <button class="dialog-close" id="closeProduct" type="button" aria-label="Cerrar">×</button>
+        <div class="dialog-media">
+          <img id="dialogImage" src="" alt="" />
+          <button id="openPageImage" type="button" class="original-page-button">Ver página original del catálogo</button>
+        </div>
+        <div class="dialog-content">
+          <span class="dialog-category" id="dialogCategory"></span>
+          <h2 id="dialogName"></h2>
+          <p class="dialog-code" id="dialogCode"></p>
+          <div class="dialog-price" id="dialogPrice"></div>
+          <p class="dialog-promo" id="dialogPromo" hidden>*Precio promocional sujeto a las condiciones indicadas en el catálogo.</p>
+          <div class="dialog-info">
+            <h3>Información del catálogo</h3>
+            <p id="dialogDescription"></p>
+          </div>
+          <div class="dialog-actions">
+            <a class="dialog-order" id="dialogOrder" target="_blank" rel="noopener noreferrer">Pedir este producto por WhatsApp</a>
+            <button class="copy-link" id="copyProductLink" type="button">Copiar enlace del producto</button>
+          </div>
+          <p class="dialog-help">El mensaje incluye nombre, código, precio, página del catálogo y un enlace directo a este producto.</p>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="page-dialog" id="pageDialog">
+      <div class="page-dialog-shell">
+        <div class="page-dialog-top"><strong id="pageDialogTitle">Página del catálogo</strong><button id="closePage" type="button" aria-label="Cerrar">×</button></div>
+        <img id="pageDialogImage" src="" alt="Página original del catálogo" />
+      </div>
+    </dialog>
+
+    <script is:inline define:vars={{ productData: products, phoneWa }}>
+      const products = productData;
+      const productMap = new Map(products.map((product) => [product.id, product]));
+      const productByCode = new Map(products.map((product) => [String(product.code), product]));
+      const cards = [...document.querySelectorAll('.product-card')];
+      const grid = document.querySelector('#productGrid');
+      const search = document.querySelector('#search');
+      const mobileSearch = document.querySelector('#mobileSearch');
+      const clearSearch = document.querySelector('#clearSearch');
+      const categoryButtons = [...document.querySelectorAll('.category-link')];
+      const sortSelect = document.querySelector('#sortSelect');
+      const resultCount = document.querySelector('#resultCount');
+      const activeCategoryLabel = document.querySelector('#activeCategoryLabel');
+      const resetFilters = document.querySelector('#resetFilters');
+      const emptyResults = document.querySelector('#emptyResults');
+      const emptyReset = document.querySelector('#emptyReset');
+      const loadMore = document.querySelector('#loadMore');
+      const loadMoreWrap = document.querySelector('#loadMoreWrap');
+      const productDialog = document.querySelector('#productDialog');
+      const closeProduct = document.querySelector('#closeProduct');
+      const dialogImage = document.querySelector('#dialogImage');
+      const dialogCategory = document.querySelector('#dialogCategory');
+      const dialogName = document.querySelector('#dialogName');
+      const dialogCode = document.querySelector('#dialogCode');
+      const dialogPrice = document.querySelector('#dialogPrice');
+      const dialogPromo = document.querySelector('#dialogPromo');
+      const dialogDescription = document.querySelector('#dialogDescription');
+      const dialogOrder = document.querySelector('#dialogOrder');
+      const copyProductLink = document.querySelector('#copyProductLink');
+      const openPageImage = document.querySelector('#openPageImage');
+      const pageDialog = document.querySelector('#pageDialog');
+      const pageDialogImage = document.querySelector('#pageDialogImage');
+      const pageDialogTitle = document.querySelector('#pageDialogTitle');
+      const closePage = document.querySelector('#closePage');
+
+      let activeCategory = 'Todos';
+      let visibleLimit = 36;
+      let currentProduct = null;
+
+      const normalize = (text = '') => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const displayedPrice = (p) => p.offerPrice || p.price;
+
+      const productLink = (p) => {
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.hash = '';
+        url.searchParams.set('producto', p.code);
+        url.hash = `producto-${encodeURIComponent(p.code)}`;
+        return url.toString();
+      };
+
+      const whatsappLink = (p) => {
+        const promo = p.offerPrice ? `\nPrecio de catálogo: ${p.price}\nPrecio promocional mostrado*: ${p.offerPrice}\n*Promoción sujeta a condiciones del catálogo.` : `\nPrecio mostrado: ${p.price}`;
+        const message = `Hola 👋 Me interesa pedir este producto:\n\n${p.name}\nCódigo: ${p.code}${promo}\nPágina del catálogo: ${p.page}\n\nLink del producto: ${productLink(p)}\n\n¿Me ayudas con disponibilidad y con el pedido?`;
+        return `https://wa.me/${phoneWa}?text=${encodeURIComponent(message)}`;
+      };
+
+      document.querySelectorAll('[data-order]').forEach((anchor) => {
+        const p = productMap.get(anchor.dataset.order);
+        if (p) anchor.href = whatsappLink(p);
+      });
+
+      const syncSearch = (value, source) => {
+        if (source !== search) search.value = value;
+        if (source !== mobileSearch) mobileSearch.value = value;
+        clearSearch.hidden = !value;
+        visibleLimit = 36;
+        applyFilters();
+      };
+
+      const filteredCards = () => {
+        const term = normalize(search.value.trim());
+        return cards.filter((card) => {
+          const categoryOk = activeCategory === 'Todos' || card.dataset.category === activeCategory;
+          const searchOk = !term || normalize(card.dataset.search).includes(term);
+          return categoryOk && searchOk;
+        });
+      };
+
+      const applyFilters = () => {
+        const matching = filteredCards();
+        const matchingSet = new Set(matching);
+        cards.forEach((card) => {
+          const match = matchingSet.has(card);
+          const index = matching.indexOf(card);
+          card.hidden = !match || index >= visibleLimit;
+        });
+        resultCount.textContent = `${matching.length} ${matching.length === 1 ? 'producto encontrado' : 'productos encontrados'}`;
+        emptyResults.hidden = matching.length !== 0;
+        loadMoreWrap.hidden = matching.length <= visibleLimit;
+        resetFilters.hidden = activeCategory === 'Todos' && !search.value.trim();
+        activeCategoryLabel.textContent = activeCategory === 'Todos' ? 'Todos los productos' : activeCategory;
+      };
+
+      const sortGrid = () => {
+        const mode = sortSelect.value;
+        const ordered = [...cards].sort((a,b) => {
+          if (mode === 'low') return Number(a.dataset.price) - Number(b.dataset.price);
+          if (mode === 'high') return Number(b.dataset.price) - Number(a.dataset.price);
+          if (mode === 'name') return a.dataset.name.localeCompare(b.dataset.name, 'es');
+          return Number(a.dataset.index) - Number(b.dataset.index);
+        });
+        ordered.forEach((card) => grid.appendChild(card));
+        applyFilters();
+      };
+
+      search.addEventListener('input', () => syncSearch(search.value, search));
+      mobileSearch.addEventListener('input', () => syncSearch(mobileSearch.value, mobileSearch));
+      clearSearch.addEventListener('click', () => { syncSearch('', clearSearch); search.focus(); });
+
+      categoryButtons.forEach((button, index) => {
+        if (index === 0) button.classList.add('active');
+        button.addEventListener('click', () => {
+          activeCategory = button.dataset.category;
+          visibleLimit = 36;
+          categoryButtons.forEach((b) => b.classList.toggle('active', b === button));
+          applyFilters();
+          document.querySelector('#productos').scrollIntoView({behavior:'smooth', block:'start'});
+        });
+      });
+
+      sortSelect.addEventListener('change', sortGrid);
+      loadMore.addEventListener('click', () => { visibleLimit += 36; applyFilters(); });
+
+      const resetAll = () => {
+        activeCategory = 'Todos';
+        visibleLimit = 36;
+        search.value = '';
+        mobileSearch.value = '';
+        clearSearch.hidden = true;
+        categoryButtons.forEach((b, i) => b.classList.toggle('active', i === 0));
+        sortSelect.value = 'catalog';
+        sortGrid();
+      };
+      resetFilters.addEventListener('click', resetAll);
+      emptyReset.addEventListener('click', resetAll);
+
+      const showProduct = (p, updateUrl = true) => {
+        if (!p) return;
+        currentProduct = p;
+        dialogImage.src = p.image;
+        dialogImage.alt = p.name;
+        dialogCategory.textContent = `${p.category} · Página ${p.page}`;
+        dialogName.textContent = p.name;
+        dialogCode.textContent = `Código ${p.code}`;
+        dialogPrice.innerHTML = p.offerPrice
+          ? `<del>${p.price}</del><strong>${p.offerPrice}</strong><span>Promo*</span>`
+          : `<strong>${p.price}</strong>`;
+        dialogPromo.hidden = !p.offerPrice;
+        dialogDescription.textContent = p.description || p.catalogInfo || `Consulta la página ${p.page} del catálogo para conocer características y condiciones.`;
+        dialogOrder.href = whatsappLink(p);
+        pageDialogImage.src = p.pageImage;
+        pageDialogTitle.textContent = `Página ${p.page} · ${p.name}`;
+        if (updateUrl) {
+          const url = new URL(window.location.href);
+          url.searchParams.set('producto', p.code);
+          url.hash = `producto-${encodeURIComponent(p.code)}`;
+          history.replaceState({}, '', url);
+        }
+        productDialog.showModal();
+      };
+
+      document.querySelectorAll('[data-open-product]').forEach((button) => {
+        button.addEventListener('click', () => showProduct(productMap.get(button.dataset.openProduct)));
+      });
+
+      closeProduct.addEventListener('click', () => productDialog.close());
+      productDialog.addEventListener('click', (event) => { if (event.target === productDialog) productDialog.close(); });
+      productDialog.addEventListener('close', () => {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('producto');
+        url.hash = '';
+        history.replaceState({}, '', url);
+      });
+
+      openPageImage.addEventListener('click', () => { if (currentProduct) pageDialog.showModal(); });
+      closePage.addEventListener('click', () => pageDialog.close());
+      pageDialog.addEventListener('click', (event) => { if (event.target === pageDialog) pageDialog.close(); });
+
+      copyProductLink.addEventListener('click', async () => {
+        if (!currentProduct) return;
+        try {
+          await navigator.clipboard.writeText(productLink(currentProduct));
+          copyProductLink.textContent = 'Enlace copiado ✓';
+          setTimeout(() => copyProductLink.textContent = 'Copiar enlace del producto', 1600);
+        } catch {
+          copyProductLink.textContent = 'Copia el enlace de la barra del navegador';
+          setTimeout(() => copyProductLink.textContent = 'Copiar enlace del producto', 2200);
+        }
+      });
+
+      // Open a shared product link automatically: ?producto=CODIGO
+      const sharedCode = new URLSearchParams(window.location.search).get('producto');
+      if (sharedCode) {
+        const sharedProduct = productByCode.get(sharedCode) || products.find((p) => String(p.code).includes(sharedCode));
+        if (sharedProduct) {
+          requestAnimationFrame(() => {
+            const card = document.querySelector(`#card-${CSS.escape(sharedProduct.id)}`);
+            if (card) card.scrollIntoView({block:'center'});
+            showProduct(sharedProduct, false);
+          });
+        }
+      }
+
+      applyFilters();
+    </script>
+  </body>
+</html>

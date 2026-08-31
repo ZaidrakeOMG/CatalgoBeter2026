@@ -1,0 +1,44 @@
+[
+  {
+    "page": 2,
+    "name": "Horno Air Pro",
+    "price": "$1,099*",
+    "old": "$2,500",
+    "eyebrow": "Híper oferta"
+  },
+  {
+    "page": 3,
+    "name": "Set Better Malteadas",
+    "price": "$699*",
+    "old": "$1,200",
+    "eyebrow": "Novedad"
+  },
+  {
+    "page": 4,
+    "name": "Secadora Pro",
+    "price": "$1,199*",
+    "old": "$2,300",
+    "eyebrow": "Novedad"
+  },
+  {
+    "page": 5,
+    "name": "Fryer Inox",
+    "price": "$799*",
+    "old": "$1,200",
+    "eyebrow": "Novedad"
+  },
+  {
+    "page": 7,
+    "name": "Batería Carbón-Pro",
+    "price": "$1,099*",
+    "old": "$2,266",
+    "eyebrow": "Híper oferta"
+  },
+  {
+    "page": 8,
+    "name": "Abraza Igor",
+    "price": "$479",
+    "old": "$1,000",
+    "eyebrow": "Mega oferta"
+  }
+]
